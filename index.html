@@ -4,15 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#d9a5b8">
+<meta name="theme-color" content="#241914">
 <title>A Little Secret ♡</title>
 
 <style>
 :root {
-  --pink: #c65e83;
-  --pale: #713b52;
-  --gold: #a97870;
-  --muted: #805b6c;
+  --bg: #211712;
+  --pink: #e9aebc;
+  --light: #f9dce2;
+  --cream: #fff0df;
+  --gold: #d7b58b;
+  --muted: #d6bfc0;
 }
 
 * {
@@ -21,20 +23,21 @@
   padding: 0;
 }
 
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
 body {
   min-height: 100vh;
-  color: var(--pale);
+  overflow-x: hidden;
+  color: var(--cream);
   font-family: Georgia, "Times New Roman", serif;
 
   background:
-    radial-gradient(ellipse at 12% 12%, #fff3f5 0%, transparent 38%),
-    radial-gradient(ellipse at 88% 20%, #edc3d5 0%, transparent 42%),
-    radial-gradient(ellipse at 20% 85%, #e7c0d5 0%, transparent 42%),
-    radial-gradient(ellipse at 85% 90%, #d8b9df 0%, transparent 45%),
-    linear-gradient(135deg,#f9e8ec,#eac5d4 48%,#d9c1df);
-
-  background-attachment: fixed;
-  overflow-x: hidden;
+    radial-gradient(ellipse at 15% 10%, rgba(199,119,139,.24), transparent 42%),
+    radial-gradient(ellipse at 90% 85%, rgba(174,111,80,.22), transparent 45%),
+    radial-gradient(ellipse at 50% 50%, #422b29, #211712 75%);
 }
 
 button {
@@ -42,392 +45,287 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* DREAMY FLOATING HEARTS */
-
-#floating {
+#hearts {
   position: fixed;
   inset: 0;
-  overflow: hidden;
   pointer-events: none;
+  overflow: hidden;
   z-index: 0;
 }
 
-.float {
+.float-heart {
   position: absolute;
-  bottom: -45px;
-  color: #d77c9d;
-  text-shadow:
-    0 0 8px #fff,
-    0 0 17px #ed9fba,
-    0 0 28px #d77c9d;
-  animation: rise linear forwards;
+  bottom: -35px;
+  color: var(--pink);
   opacity: 0;
-  will-change: transform, opacity;
+  text-shadow: 0 0 15px rgba(233,174,188,.6);
+  animation: floatUp 10s linear forwards;
 }
 
-@keyframes rise {
-  0% {
-    transform: translate3d(0,0,0) rotate(-15deg) scale(.65);
-    opacity: 0;
-  }
-  12% { opacity: .7; }
-  35% {
-    transform: translate3d(25px,-35vh,0) rotate(25deg) scale(1);
-  }
-  65% {
-    transform: translate3d(-20px,-70vh,0) rotate(-20deg) scale(.9);
-    opacity: .6;
-  }
-  100% {
-    transform: translate3d(20px,-115vh,0) rotate(40deg) scale(1.15);
-    opacity: 0;
-  }
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0) scale(.7); opacity: 0; }
+  15% { opacity: .4; }
+  85% { opacity: .25; }
+  100% { transform: translateY(-110vh) rotate(35deg) scale(1.3); opacity: 0; }
 }
-
-/* MAIN */
 
 main {
-  width: min(100% - 24px, 520px);
-  margin: auto;
-  padding: 22px 0 42px;
   position: relative;
   z-index: 1;
-}
-
-.brand {
-  text-align: center;
-  color: #98677c;
-  font: 9px Arial, sans-serif;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin: 7px 0 20px;
-}
-
-/* GLASS PINK CARDS */
-
-.page {
-  display: none;
-  min-height: 490px;
-  padding: 30px 22px;
-  border: 1px solid #ffffffa8;
-  border-radius: 26px;
-
-  background:
-    linear-gradient(145deg,
-      rgba(255,255,255,.66),
-      rgba(255,239,245,.52),
-      rgba(232,202,221,.55));
-
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-
-  box-shadow:
-    0 18px 55px rgba(137,76,106,.13),
-    0 0 35px rgba(255,255,255,.35),
-    inset 0 1px 1px #ffffffb0;
-
-  text-align: center;
-  animation: show .45s ease;
-}
-
-.page.active {
+  min-height: 100vh;
+  width: 100%;
+  padding: 25px 15px;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
 }
 
-@keyframes show {
-  from { opacity: 0; transform: translateY(9px); }
+.page {
+  display: none;
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  animation: appear .55s ease both;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.eyebrow, .qnum, .foot {
-  font-family: Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+.card {
+  width: 100%;
+  padding: 35px 23px;
+  text-align: center;
+  border: 1px solid rgba(233,174,188,.25);
+  border-radius: 27px;
+  background: linear-gradient(145deg, rgba(76,49,43,.96), rgba(43,29,27,.98));
+  box-shadow: 0 25px 70px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07);
 }
 
 .eyebrow {
-  font-size: 9px;
   color: var(--gold);
-  margin-bottom: 17px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  line-height: 1.8;
+  margin-bottom: 18px;
 }
 
-.qnum {
-  font-size: 9px;
-  color: var(--gold);
-  margin-bottom: 15px;
-}
-
-.heart {
-  font-size: 25px;
-  color: #d77c9d;
-  text-shadow: 0 0 16px #f3b1c9;
-  margin-bottom: 12px;
+.ornament {
+  color: var(--pink);
+  font-size: 29px;
+  margin: 5px 0 15px;
+  text-shadow: 0 0 20px rgba(233,174,188,.5);
 }
 
 h1 {
-  font-size: clamp(34px,8vw,46px);
-  font-weight: normal;
+  color: var(--light);
+  font-size: clamp(32px, 8vw, 44px);
   line-height: 1.2;
-  margin-bottom: 17px;
-  color: #77465c;
+  font-weight: normal;
+  margin-bottom: 15px;
 }
 
 h2 {
-  font-size: clamp(23px,5.8vw,30px);
   font-weight: normal;
+  font-size: clamp(24px, 6vw, 31px);
   line-height: 1.4;
-  margin-bottom: 23px;
-  color: #77465c;
+  margin-bottom: 20px;
 }
 
-p {
-  font: 13px/1.9 Arial, sans-serif;
+.description {
   color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0 auto 22px;
+  max-width: 340px;
 }
 
 .divider {
   height: 1px;
-  width: 105px;
+  width: 65px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
   margin: 22px auto;
-  background: linear-gradient(90deg,transparent,#c18b9c,#e5a9c0,transparent);
+}
+
+.progress {
+  font-family: Arial, sans-serif;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.question {
+  font-size: clamp(23px, 6vw, 30px);
+  line-height: 1.4;
+  margin-bottom: 24px;
 }
 
 .options {
   display: grid;
-  gap: 10px;
+  gap: 12px;
+  width: 100%;
 }
-
-/* OPTION BUTTONS */
 
 .option {
-  padding: 13px 14px;
-  min-height: 46px;
-  border-radius: 15px;
-  border: 1px solid #dcaabea0;
-  color: #704458;
-  background: rgba(255,255,255,.45);
-  text-align: left;
-  font: 12px/1.55 Arial, sans-serif;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.option:hover {
-  background: rgba(255,255,255,.8);
-  border-color: #cf8ba8;
-  transform: translateY(-2px);
-}
-
-/* MAIN BUTTONS */
-
-.primary, .secondary {
   width: 100%;
-  min-height: 46px;
-  border-radius: 28px;
-  padding: 13px 15px;
+  min-height: 50px;
+  padding: 14px 15px;
+  color: var(--cream);
+  background: rgba(255,225,220,.055);
+  border: 1px solid rgba(233,174,188,.27);
+  border-radius: 14px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
   cursor: pointer;
-  font: 10px Arial, sans-serif;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-  transition: .2s;
+  transition: all .25s ease;
+}
+
+.option:hover,
+.option:focus-visible {
+  background: rgba(233,174,188,.17);
+  border-color: var(--pink);
+  outline: none;
+}
+
+.option:active {
+  transform: scale(.98);
 }
 
 .primary {
-  border: 1px solid #ffffffc9;
-  color: white;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 51px;
+  margin-top: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--pink);
+  border-radius: 14px;
+  color: #38221f;
+  background: linear-gradient(110deg, #e9b4c0, #f9dce2);
+  font-family: Arial, sans-serif;
   font-weight: bold;
-  background: linear-gradient(110deg,#bd718e,#e5a9be,#c47b99);
-  box-shadow: 0 6px 22px #c47b993d;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 7px 25px rgba(233,174,188,.12);
+  transition: all .25s ease;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(233,174,188,.2);
 }
 
 .secondary {
-  margin-top: 10px;
-  border: 1px solid #cb91a8;
-  color: #80536a;
-  background: rgba(255,255,255,.3);
+  color: var(--pink);
+  background: transparent;
+  border: 1px solid rgba(233,174,188,.4);
 }
 
-.primary:hover, .secondary:hover {
-  transform: translateY(-2px);
+.small-note {
+  color: #c3a5a2;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  line-height: 1.8;
+  margin-top: 19px;
 }
 
-.confession {
-  text-align: left;
-  color: var(--muted);
-  font: 13px/1.9 Arial, sans-serif;
-  margin-bottom: 23px;
-}
-
-.confession strong {
-  color: #c45f86;
-  font-weight: normal;
-}
-
-.final-art {
+/* Final artwork */
+.art-scene {
   width: 100%;
-  max-width: 350px;
-  height: auto;
-  display: block;
+  max-width: 280px;
+  height: 220px;
+  margin: 8px auto 20px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 19px;
+  border: 1px solid rgba(233,174,188,.18);
+  background:
+    radial-gradient(ellipse at 50% 85%, rgba(233,174,188,.2), transparent 65%),
+    linear-gradient(180deg, #553932, #281a19);
+}
+
+.art-scene::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  left: calc(50% - 60px);
+  top: 18px;
+  border-radius: 50%;
+  background: rgba(245,190,213,.12);
+  filter: blur(18px);
+}
+
+.art-scene svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.love-title {
+  font-size: clamp(27px, 7vw, 37px);
+  letter-spacing: 1px;
+  color: var(--light);
+  text-shadow: 0 0 24px rgba(233,174,188,.3);
+  margin: 8px 0 13px;
+}
+
+.final-message {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 340px;
   margin: 0 auto 18px;
-  border-radius: 18px;
-  box-shadow: 0 0 30px #d98eae50;
 }
 
-.final-title {
-  font-size: clamp(34px,8vw,44px);
-  margin: 8px 0 14px;
-  color: #a44e75;
-  text-shadow: 0 0 22px #ffb5cd66;
+.signature {
+  color: var(--pink);
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.8;
+  margin-top: 20px;
 }
 
-.pulse {
-  display: block;
-  font-size: 36px;
-  color: #d77c9d;
-  filter: drop-shadow(0 0 10px #f3a4c2);
-  animation: pulse 1.4s infinite;
+.final-heart {
+  color: var(--pink);
+  font-size: 27px;
+  margin: 12px 0;
+  animation: heartbeat 1.8s ease-in-out infinite;
 }
 
-@keyframes pulse {
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
   50% { transform: scale(1.12); }
 }
 
-.foot {
-  font-size: 8px;
-  color: #a17c8d;
-  margin-top: 23px;
-  letter-spacing: 1.4px;
+@media(max-width:360px) {
+  main { padding: 15px 10px; }
+  .card { padding: 28px 17px; border-radius: 21px; }
+  .option { font-size: 12px; }
+  .art-scene { height: 195px; }
 }
 
-/* ENVELOPE */
-
-.envelope-screen {
-  overflow: hidden;
-}
-
-.envelope-screen .eyebrow {
-  margin-bottom: 12px;
-}
-
-.envelope {
-  position: relative;
-  width: min(100%, 280px);
-  height: 180px;
-  margin: 35px auto 25px;
-  cursor: pointer;
-  perspective: 900px;
-  filter: drop-shadow(0 15px 25px #a76d8c40);
-  -webkit-tap-highlight-color: transparent;
-}
-
-.envelope-back {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(145deg,#d89aaf,#a75d7d);
-  border: 1px solid #ffffff9c;
-  border-radius: 8px;
-}
-
-.envelope-letter {
-  position: absolute;
-  left: 10%;
-  width: 80%;
-  height: 85%;
-  bottom: 5%;
-  background: linear-gradient(145deg,#fff9fb,#f8dce6);
-  border-radius: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #a44e75;
-  font-size: 30px;
-  transition: transform .8s ease;
-  z-index: 2;
-}
-
-.envelope-front {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(145deg,#d99ab3,#b76d8c);
-  clip-path: polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
-  border-radius: 8px;
-  z-index: 3;
-}
-
-.envelope-flap {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(145deg,#eab6c9,#c27b99);
-  clip-path: polygon(0 0,100% 0,50% 65%);
-  transform-origin: top center;
-  transition: transform .8s ease;
-  z-index: 4;
-}
-
-.envelope-seal {
-  position: absolute;
-  top: 54%;
-  left: 50%;
-  transform: translate(-50%,-50%);
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(145deg,#fff0f5,#e8a8c1);
-  color: #a44e75;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  box-shadow: 0 3px 12px #a76d8c40;
-  z-index: 5;
-  transition: opacity .3s ease;
-}
-
-.envelope.open .envelope-flap {
-  transform: rotateX(180deg);
-  z-index: 1;
-}
-
-.envelope.open .envelope-letter {
-  transform: translateY(-75px);
-}
-
-.envelope.open .envelope-seal {
-  opacity: 0;
-}
-
-.envelope-hint {
-  color: #b45e80;
-  font: 10px Arial,sans-serif;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  animation: hintPulse 1.8s infinite;
-}
-
-@keyframes hintPulse {
-  50% { opacity: .55; }
-}
-
-#finalMessage {
-  display: none;
-  animation: show .8s ease;
-}
-
-#finalMessage.visible {
-  display: block;
-}
-
-@media(max-width:380px) {
-  main { width: calc(100% - 16px); }
-  .page { padding: 25px 16px; }
-  .option { font-size: 11px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .float {
-    animation-duration: 18s;
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -435,435 +333,414 @@ p {
 
 <body>
 
-<div id="floating"></div>
+<div id="hearts" aria-hidden="true"></div>
 
 <main>
-<div class="brand">A little secret · Just for you ♡</div>
 
+<!-- Welcome -->
 <section class="page active" id="welcome">
-  <div class="eyebrow">A little secret · Just for you</div>
-  <div class="heart">♡</div>
-  <h1>Hey, You! ♡</h1>
-  <p>Someone has something special<br>to tell you.</p>
-  <div class="divider"></div>
-  <p>But first, a few little questions...</p>
-  <p style="margin-top:16px;color:var(--pink)">Ready for a tiny journey? 🌸</p>
-  <button class="primary" style="margin-top:26px" onclick="startQuestions()">Let's Begin ♡</button>
-  <div class="foot">Made with a little courage ♡</div>
+  <div class="card">
+    <div class="eyebrow">A little secret · Just for you</div>
+    <div class="ornament">♡</div>
+    <h1>Hey, You! ♡</h1>
+    <p class="description">
+      Someone has something special to tell you.<br>
+      But first, a few little questions...
+    </p>
+    <div class="divider"></div>
+    <p class="description">Ready for a tiny journey? 🌸</p>
+    <button class="primary" onclick="showQuestion(0)">LET'S BEGIN ♡</button>
+    <div class="small-note">MADE WITH A LITTLE COURAGE ♡</div>
+  </div>
 </section>
 
+<!-- Question 1 -->
+<section class="page" id="q0">
+  <div class="card">
+    <div class="progress">QUESTION 01 / 10</div>
+    <div class="ornament">♡</div>
+    <h2 class="question">Do you know someone has a little secret for you? 👀</h2>
+    <div class="options">
+      <button class="option" onclick="answer(0)">Yes, I have a guess 💗</button>
+      <button class="option" onclick="answer(0)">No, tell me! 🤭</button>
+      <button class="option" onclick="answer(0)">Maybe I know who it is ✨</button>
+      <button class="option" onclick="answer(0)">I'm curious now 💌</button>
+    </div>
+    <div class="small-note">ONE LITTLE QUESTION AT A TIME</div>
+  </div>
+</section>
+
+<!-- Question 2 -->
 <section class="page" id="q1">
-  <div class="qnum">QUESTION 01 / 08</div>
-  <div class="heart">♥</div>
-  <h2>Do you know someone has a little secret for you? 👀</h2>
-  <div class="options">
-    <button class="option" onclick="answer(1)">Yes, I have a guess 💗</button>
-    <button class="option" onclick="answer(1)">No, tell me! 🤭</button>
-    <button class="option" onclick="answer(1)">Maybe I know who it is ✨</button>
-    <button class="option" onclick="answer(1)">I'm curious now 💌</button>
+  <div class="card">
+    <div class="progress">QUESTION 02 / 10</div>
+    <div class="ornament">🌸</div>
+    <h2 class="question">Do you like talking to me? 🌸</h2>
+    <div class="options">
+      <button class="option" onclick="answer(1)">Yess, of course ❤️</button>
+      <button class="option" onclick="answer(1)">Sometimes 🤭</button>
+      <button class="option" onclick="answer(1)">You're fun to talk to 😊</button>
+      <button class="option" onclick="answer(1)">Maybe a little 🙈</button>
+    </div>
+    <div class="small-note">YOUR ANSWER IS YOURS ♡</div>
   </div>
-  <div class="foot">One little question at a time ♡</div>
 </section>
 
+<!-- Question 3 -->
 <section class="page" id="q2">
-  <div class="qnum">QUESTION 02 / 08</div>
-  <div class="heart">♥</div>
-  <h2>Do you like talking to me? 🌸</h2>
-  <div class="options">
-    <button class="option" onclick="answer(2)">Yess, of course ❤️</button>
-    <button class="option" onclick="answer(2)">Sometimes 🤭</button>
-    <button class="option" onclick="answer(2)">You're fun to talk to 😊</button>
-    <button class="option" onclick="answer(2)">Maybe a little 🙈</button>
+  <div class="card">
+    <div class="progress">QUESTION 03 / 10</div>
+    <div class="ornament">💌</div>
+    <h2 class="question">Can I tell you something from my heart? 💌</h2>
+    <div class="options">
+      <button class="option" onclick="answer(2)">Yes, tell me ❤️</button>
+      <button class="option" onclick="answer(2)">I'm listening 🥹</button>
+      <button class="option" onclick="answer(2)">Now I'm curious 👀</button>
+      <button class="option" onclick="answer(2)">Okay, go ahead 🌷</button>
+    </div>
+    <div class="small-note">A LITTLE MORE COURAGE ♡</div>
   </div>
-  <div class="foot">Your answer is yours ♡</div>
 </section>
 
+<!-- Question 4 -->
 <section class="page" id="q3">
-  <div class="qnum">QUESTION 03 / 08</div>
-  <div class="heart">♥</div>
-  <h2>Can I tell you something from my heart? 💌</h2>
-  <div class="options">
-    <button class="option" onclick="answer(3)">Yes, tell me ❤️</button>
-    <button class="option" onclick="answer(3)">I'm listening 🥹</button>
-    <button class="option" onclick="answer(3)">Now I'm curious 👀</button>
-    <button class="option" onclick="answer(3)">Okay, go ahead 🌷</button>
+  <div class="card">
+    <div class="progress">QUESTION 04 / 10</div>
+    <div class="ornament">💕</div>
+    <h2 class="question">Have you ever had a crush on someone? 💕</h2>
+    <div class="options">
+      <button class="option" onclick="answer(3)">Yes 🙈</button>
+      <button class="option" onclick="answer(3)">Maybe 🤭</button>
+      <button class="option" onclick="answer(3)">Not yet 🌸</button>
+      <button class="option" onclick="answer(3)">That's a secret 🤫</button>
+    </div>
+    <div class="small-note">SECRETS ARE SAFE HERE ♡</div>
   </div>
-  <div class="foot">A little more courage ♡</div>
 </section>
 
+<!-- Question 5 -->
 <section class="page" id="q4">
-  <div class="qnum">QUESTION 04 / 08</div>
-  <div class="heart">♥</div>
-  <h2>Have you ever had a crush on someone? 💕</h2>
-  <div class="options">
-    <button class="option" onclick="answer(4)">Yes 🙈</button>
-    <button class="option" onclick="answer(4)">Maybe 🤭</button>
-    <button class="option" onclick="answer(4)">Not yet 🌸</button>
-    <button class="option" onclick="answer(4)">That's a secret 🤫</button>
+  <div class="card">
+    <div class="progress">QUESTION 05 / 10</div>
+    <div class="ornament">👀</div>
+    <h2 class="question">What would you do if someone secretly liked you? 👀</h2>
+    <div class="options">
+      <button class="option" onclick="answer(4)">I'd be happy 💗</button>
+      <button class="option" onclick="answer(4)">I'd ask who it is 🤭</button>
+      <button class="option" onclick="answer(4)">I'd feel shy 🙈</button>
+      <button class="option" onclick="answer(4)">It depends on who it is ❤️</button>
+    </div>
+    <div class="small-note">NO WRONG ANSWERS ♡</div>
   </div>
-  <div class="foot">Secrets are safe here ♡</div>
 </section>
 
+<!-- Question 6 -->
 <section class="page" id="q5">
-  <div class="qnum">QUESTION 05 / 08</div>
-  <div class="heart">♥</div>
-  <h2>What would you do if someone secretly liked you? 👀</h2>
-  <div class="options">
-    <button class="option" onclick="answer(5)">I'd be happy 💗</button>
-    <button class="option" onclick="answer(5)">I'd ask who it is 🤭</button>
-    <button class="option" onclick="answer(5)">I'd feel shy 🙈</button>
-    <button class="option" onclick="answer(5)">It depends on who it is ❤️</button>
+  <div class="card">
+    <div class="progress">QUESTION 06 / 10</div>
+    <div class="ornament">💌</div>
+    <h2 class="question">Would you give someone a chance to express their feelings? 💌</h2>
+    <div class="options">
+      <button class="option" onclick="answer(5)">Of course ❤️</button>
+      <button class="option" onclick="answer(5)">Maybe, let's see 🌷</button>
+      <button class="option" onclick="answer(5)">I'd need some time 🥹</button>
+      <button class="option" onclick="answer(5)">I prefer friendship 🫶</button>
+    </div>
+    <div class="small-note">EVERY FEELING DESERVES RESPECT ♡</div>
   </div>
-  <div class="foot">No wrong answers ♡</div>
 </section>
 
+<!-- Question 7 -->
 <section class="page" id="q6">
-  <div class="qnum">QUESTION 06 / 08</div>
-  <div class="heart">♥</div>
-  <h2>Would you give someone a chance to express their feelings? 💌</h2>
-  <div class="options">
-    <button class="option" onclick="answer(6)">Of course ❤️</button>
-    <button class="option" onclick="answer(6)">Maybe, let's see 🌷</button>
-    <button class="option" onclick="answer(6)">I'd need some time 🥹</button>
-    <button class="option" onclick="answer(6)">I prefer friendship 🫶</button>
+  <div class="card">
+    <div class="progress">QUESTION 07 / 10</div>
+    <div class="ornament">🌷</div>
+    <h2 class="question">What do you think of me? ❤️</h2>
+    <div class="options">
+      <button class="option" onclick="answer(6)">A Good Friend 🫶</button>
+      <button class="option" onclick="answer(6)">A Nice Person 🌸</button>
+      <button class="option" onclick="answer(6)">Someone Special 💗</button>
+      <button class="option" onclick="answer(6)">I Don't Know Yet 🤭</button>
+      <button class="option" onclick="answer(6)">Just an Acquaintance 😊</button>
+    </div>
+    <div class="small-note">JUST YOUR HONEST THOUGHT ♡</div>
   </div>
-  <div class="foot">Every feeling deserves respect ♡</div>
 </section>
 
+<!-- Question 8 -->
 <section class="page" id="q7">
-  <div class="qnum">QUESTION 07 / 08</div>
-  <div class="heart">♥</div>
-  <h2>Are you ready for one little surprise? 🎁</h2>
-  <div class="options">
-    <button class="option" onclick="answer(7)">YESSS! 💗</button>
-    <button class="option" onclick="answer(7)">Show me already 🤭</button>
-    <button class="option" onclick="answer(7)">I'm ready ✨</button>
-    <button class="option" onclick="answer(7)">Okay, surprise me! ❤️</button>
+  <div class="card">
+    <div class="progress">QUESTION 08 / 10</div>
+    <div class="ornament">✨</div>
+    <h2 class="question">What makes a person special to you? ✨</h2>
+    <div class="options">
+      <button class="option" onclick="answer(7)">Their kindness ❤️</button>
+      <button class="option" onclick="answer(7)">Their smile 😊</button>
+      <button class="option" onclick="answer(7)">Their personality 🌷</button>
+      <button class="option" onclick="answer(7)">The way they understand me 🫶</button>
+    </div>
+    <div class="small-note">LITTLE THINGS MATTER ♡</div>
   </div>
-  <div class="foot">Almost there ♡</div>
 </section>
 
+<!-- Question 9 -->
 <section class="page" id="q8">
-  <div class="qnum">QUESTION 08 / 08</div>
-  <div class="heart">♥</div>
-  <h2>Will you accept my proposal? 🥹❤️</h2>
-  <p style="margin:-10px 0 20px">Whatever your answer, please be honest. 💗</p>
-  <div class="options">
-    <button class="option" onclick="showPage('confession')">YES! ❤️😍</button>
-    <button class="option" onclick="showPage('confession')">I need some time 🌷</button>
-    <button class="option" onclick="showPage('friendship')">Can we be friends? 🫶</button>
-    <button class="option" onclick="showPage('confession')">I'm surprised! 🙈</button>
+  <div class="card">
+    <div class="progress">QUESTION 09 / 10</div>
+    <div class="ornament">🎁</div>
+    <h2 class="question">Are you ready for one little surprise? 🎁</h2>
+    <div class="options">
+      <button class="option" onclick="answer(8)">YESSS! 💗</button>
+      <button class="option" onclick="answer(8)">Show me already 🤭</button>
+      <button class="option" onclick="answer(8)">I'm ready ✨</button>
+      <button class="option" onclick="answer(8)">Okay, surprise me! ❤️</button>
+    </div>
+    <div class="small-note">ALMOST THERE ♡</div>
   </div>
-  <div class="foot">Your choice will be respected ♡</div>
 </section>
 
+<!-- Question 10 -->
+<section class="page" id="q9">
+  <div class="card">
+    <div class="progress">QUESTION 10 / 10</div>
+    <div class="ornament">♡</div>
+    <h2 class="question">Will you accept my proposal? 🥹❤️</h2>
+    <p class="description">Whatever your answer, please be honest. 💗</p>
+    <div class="options">
+      <button class="option" onclick="showPage('confession')">YES! ❤️😍</button>
+      <button class="option" onclick="showPage('confession')">I need some time 🌷</button>
+      <button class="option" onclick="showPage('friendship')">Can we be friends? 🫶</button>
+      <button class="option" onclick="showPage('confession')">I'm surprised! 🙈</button>
+    </div>
+    <div class="small-note">YOUR CHOICE WILL BE RESPECTED ♡</div>
+  </div>
+</section>
+
+<!-- Confession -->
 <section class="page" id="confession">
-  <div class="eyebrow">Something from my heart</div>
-  <div class="heart">♡</div>
-  <h2>My Confession 💌</h2>
-  <div class="divider"></div>
-  <div class="confession">
-    Pata nahi kaise kahun, but tum mere liye special ho. <strong>❤️</strong><br>
-    Tumse baat karna, tumhari smile aur tumhari presence mere din ko thoda aur achha bana deti hai.<br><br>
-    Shayad ye feelings friendship se thodi zyada hain. Main bas honestly tumhe batana chahta tha. <strong>💗</strong><br><br>
-    Tumhara answer jo bhi ho, main uski respect karunga. No pressure, no expectations. 🌷
+  <div class="card">
+    <div class="eyebrow">Something from my heart</div>
+    <div class="ornament">♡</div>
+    <h2>My Confession 💌</h2>
+    <div class="divider"></div>
+    <p class="description">
+      Pata nahi kaise kahun, but tum mere liye special ho. ❤️
+      <br><br>
+      Tumhari smile aur tumhari presence
+      mere din ko thoda aur achha bana deti hai.
+      <br><br>
+      Shayad ye feelings friendship se thodi zyada hain.
+      Main bas honestly tumhe batana chahta tha.
+      <br><br>
+      Tumhara answer jo bhi ho, main uski respect karunga.
+      No pressure, no expectations. 🌷
+    </p>
+    <div class="divider"></div>
+    <button class="primary" onclick="showPage('final')">ONE LAST THING ♡</button>
+    <button class="primary secondary" onclick="showPage('friendship')">LET'S BE FRIENDS 🫶</button>
   </div>
-  <button class="primary" onclick="showPage('final')">One Last Thing ♡</button>
-  <button class="secondary" onclick="showPage('friendship')">Let's Be Friends 🫶</button>
-  <div class="foot">From the heart, with courage ♡</div>
 </section>
 
+<!-- Friendship -->
 <section class="page" id="friendship">
-  <div class="eyebrow">A beautiful beginning</div>
-  <div class="heart">♡</div>
-  <h2>Friendship? 💗</h2>
-  <div class="divider"></div>
-  <p>Of course! ❤️</p>
-  <p style="margin-top:15px">Tumhari friendship bhi mere liye special hogi. Har beautiful story ko love story banna zaroori nahi.</p>
-  <p style="margin-top:20px">Thank you for being honest.<br>Let's keep it simple, happy and respectful. 🌸</p>
-  <button class="primary" style="margin-top:25px" onclick="showPage('final')">One Last Thing ♡</button>
-  <div class="foot">A little kindness means a lot ♡</div>
+  <div class="card">
+    <div class="eyebrow">A beautiful beginning</div>
+    <div class="ornament">🫶</div>
+    <h2>Friendship? ♡</h2>
+    <p class="description">
+      Of course! ❤️
+      <br><br>
+      Tumhari friendship bhi special hai.
+      Har beautiful story ko love story banna zaroori nahi.
+      <br><br>
+      Thank you for being honest.
+      Let's keep it simple, happy and respectful. 🌸
+    </p>
+    <div class="divider"></div>
+    <button class="primary" onclick="showPage('final')">ONE LAST THING ♡</button>
+  </div>
 </section>
 
-<!-- FINAL PAGE: ENVELOPE -->
+<!-- Final page -->
+<section class="page" id="final">
+  <div class="card">
 
-<section class="page envelope-screen" id="final">
+    <div class="eyebrow">A little something from my heart</div>
 
-  <div class="eyebrow">A little message · Just for you</div>
-  <div class="heart">♡</div>
+    <div class="art-scene">
+      <svg viewBox="0 0 280 220" role="img" aria-label="A boy making a heart shape">
+        <defs>
+          <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#80605a"/>
+            <stop offset="100%" stop-color="#33211f"/>
+          </linearGradient>
+          <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f0c2d1"/>
+            <stop offset="100%" stop-color="#c18b9f"/>
+          </linearGradient>
+        </defs>
 
-  <h2 id="envelopeTitle">One Last Little Secret 💌</h2>
+        <circle cx="140" cy="83" r="56" fill="#efb7cf" opacity=".08"/>
+        <circle cx="140" cy="83" r="40" fill="#efb7cf" opacity=".05"/>
 
-  <p id="envelopeText">
-    There's something waiting<br>
-    inside this little envelope.
-  </p>
+        <path d="M126 105 L126 124 L154 124 L154 105" fill="#b98c9e"/>
 
-  <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <path d="M109 63 Q105 35 132 31 Q159 25 169 49
+                 Q177 64 165 83 L115 83 Z" fill="#17100e"/>
 
-    <div class="envelope-back"></div>
+        <ellipse cx="140" cy="69" rx="28" ry="35" fill="url(#skin)"/>
 
-    <div class="envelope-letter">
-      <span>♡</span>
+        <path d="M111 63 Q109 37 135 34 Q160 33 168 51
+                 L160 61 L148 49 L137 59 L127 49 L115 66 Z"
+              fill="#17100e"/>
+
+        <path d="M82 220 L89 159 Q94 135 119 126
+                 L140 139 L161 126
+                 Q186 135 191 159 L198 220 Z"
+              fill="url(#shirt)"/>
+
+        <path d="M102 151 Q96 129 103 108 L115 83
+                 Q119 75 125 80 Q131 84 126 92
+                 L117 113 L126 133 L132 158 Z"
+              fill="url(#skin)"/>
+
+        <path d="M178 151 Q184 129 177 108 L165 83
+                 Q161 75 155 80 Q149 84 154 92
+                 L163 113 L154 133 L148 158 Z"
+              fill="url(#skin)"/>
+
+        <path d="M126 87
+                 C118 74 106 80 108 92
+                 C110 103 126 113 140 124
+                 C154 113 170 103 172 92
+                 C174 80 162 74 154 87
+                 L140 103 Z"
+              fill="#eeb7cd"/>
+
+        <path d="M121 88 Q116 84 114 90"
+              stroke="#fff0f5" stroke-width="2"
+              fill="none" stroke-linecap="round"/>
+
+        <path d="M61 76 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"
+              fill="#f3bfd2" opacity=".8"/>
+
+        <path d="M216 111 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"
+              fill="#d8b18b" opacity=".8"/>
+
+        <circle cx="83" cy="113" r="2" fill="#f3bfd2"/>
+        <circle cx="201" cy="62" r="2" fill="#f3bfd2"/>
+      </svg>
     </div>
 
-    <div class="envelope-front"></div>
+    <div class="eyebrow">No pressure · Just honest feelings</div>
 
-    <div class="envelope-flap"></div>
-
-    <div class="envelope-seal">♥</div>
-
-  </div>
-
-  <p class="envelope-hint" id="envelopeHint">
-    Tap to open your little surprise
-  </p>
-
-  <!-- FINAL MESSAGE -->
-
-  <div id="finalMessage">
-
-    <img
-      src="./couple.png"
-      alt="Boy and girl touching foreheads with a glowing heart"
-      class="final-art"
-    >
-
-    <p style="font-size:9px;letter-spacing:1.7px;color:var(--gold);text-transform:uppercase">
-      No pressure · Just honest feelings
-    </p>
+    <h1 class="love-title">YOU'RE SPECIAL TO ME ❤️</h1>
 
     <div class="divider"></div>
 
-    <span class="pulse">♡</span>
+    <div class="final-message">
+      I don't know how to put these feelings into perfect words,
+      but there's something about you that makes you special to me. ❤️
 
-    <h1 class="final-title">
-      I LOVE YOU <span style="color:#c65e83">❤️</span>
-    </h1>
+      <br><br>
 
-    <p>
-      Whatever your answer, thank you for reading<br>
-      this little message.
-    </p>
+      Your smile, your presence, and even the little moments
+      somehow make my ordinary days feel a little more beautiful.
 
-    <p style="margin-top:12px;color:var(--pink)">
-      You deserve happiness. 💗
-    </p>
+      <br><br>
+
+      I don't know what the future holds, and I don't want to
+      rush anything. I just wanted you to know that somewhere,
+      someone genuinely cares about you and wishes to see you happy.
+
+      <br><br>
+
+      <strong>You are special, simply because you are you. 🌷</strong>
+
+      <br><br>
+
+      No matter what your answer is, I'll respect it.
+    </div>
 
     <div class="divider"></div>
 
-    <button class="primary" onclick="restart()">
-      Read Again ♡
-    </button>
-
-    <div class="foot">
-      A little courage, from the heart ♡
+    <div class="signature">
+      With all my honesty,<br>
+      Someone who admires you. ♡
     </div>
 
-  </div>
+    <div class="final-heart">♡</div>
 
+    <button class="primary" onclick="restart()">READ AGAIN ♡</button>
+
+    <div class="small-note">A LITTLE COURAGE, FROM THE HEART ♡</div>
+
+  </div>
 </section>
 
 </main>
 
-<!-- AUDIO FILE -->
-
-<audio id="loveSong" preload="auto">
-  <source src="./song.mp3" type="audio/mpeg">
-</audio>
-
 <script>
-
-const questions = ["q1","q2","q3","q4","q5","q6","q7","q8"];
-
-let current = 0;
-let envelopeOpened = false;
-
-const loveSong = document.getElementById("loveSong");
-
-// PAGE NAVIGATION
+const questionCount = 10;
 
 function showPage(id) {
+  const next = document.getElementById(id);
+  if (!next) return;
 
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
 
-  const page = document.getElementById(id);
+  next.classList.add("active");
 
-  if (page) {
-    page.classList.add("active");
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  }
-
-  if (id !== "final") {
-    stopLoveSong();
-  }
-
-  if (id === "final") {
-    resetEnvelope();
-  }
-
-}
-
-// START QUESTIONS
-
-function startQuestions() {
-  current = 0;
-  showPage(questions[current]);
-}
-
-// ANSWER QUESTIONS
-
-function answer(n) {
-
-  if (n < 8) {
-    current = n;
-    showPage(questions[current]);
-  } else {
-    showPage("confession");
-  }
-
-}
-
-// OPEN ENVELOPE
-
-function openEnvelope() {
-
-  if (envelopeOpened) return;
-
-  envelopeOpened = true;
-
-  const envelope = document.getElementById("envelope");
-
-  envelope.classList.add("open");
-
-  document.getElementById("envelopeTitle").textContent =
-    "A Message From My Heart ♡";
-
-  document.getElementById("envelopeText").textContent =
-    "This little message is just for you.";
-
-  document.getElementById("envelopeHint").style.display = "none";
-
-  // Start song at 15 seconds
-  playLoveSong();
-
-  // Reveal the final message after animation
-  setTimeout(() => {
-
-    document.getElementById("finalMessage").classList.add("visible");
-
-  }, 900);
-
-}
-
-// PLAY SONG
-
-function playLoveSong() {
-
-  if (!loveSong) return;
-
-  loveSong.pause();
-
-  loveSong.currentTime = 15;
-
-  loveSong.play().catch(() => {
-
-    console.log("Song could not play. Check song.mp3");
-
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
   });
-
 }
 
-// STOP SONG
-
-function stopLoveSong() {
-
-  if (!loveSong) return;
-
-  loveSong.pause();
-
-  loveSong.currentTime = 0;
-
+function showQuestion(index) {
+  if (index < 0 || index >= questionCount) return;
+  showPage("q" + index);
 }
 
-// RESET ENVELOPE
-
-function resetEnvelope() {
-
-  envelopeOpened = false;
-
-  document.getElementById("envelope").classList.remove("open");
-
-  document.getElementById("finalMessage").classList.remove("visible");
-
-  document.getElementById("envelopeTitle").textContent =
-    "One Last Little Secret 💌";
-
-  document.getElementById("envelopeText").innerHTML =
-    "There's something waiting<br>inside this little envelope.";
-
-  document.getElementById("envelopeHint").style.display = "block";
-
-  stopLoveSong();
-
+function answer(index) {
+  if (index < questionCount - 1) {
+    showQuestion(index + 1);
+  } else {
+    showPage("q9");
+  }
 }
-
-// RESTART WEBSITE
 
 function restart() {
-
-  current = 0;
-
   showPage("welcome");
-
 }
 
-// FLOATING HEARTS
+/* Floating hearts */
+const heartContainer = document.getElementById("hearts");
+const heartSymbols = ["♡", "♥", "♡", "✧"];
 
-const container = document.getElementById("floating");
+function createHeart() {
+  const heart = document.createElement("span");
 
-const symbols = ["♡","♥","💕","💗","💖","ღ","❣"];
+  heart.className = "float-heart";
 
-function addHeart() {
+  heart.textContent = heartSymbols[
+    Math.floor(Math.random() * heartSymbols.length)
+  ];
 
-  const h = document.createElement("span");
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.fontSize = (12 + Math.random() * 17) + "px";
+  heart.style.animationDuration = (7 + Math.random() * 5) + "s";
 
-  h.className = "float";
+  heartContainer.appendChild(heart);
 
-  h.textContent =
-    symbols[Math.floor(Math.random() * symbols.length)];
-
-  h.style.left = Math.random() * 100 + "vw";
-
-  h.style.fontSize =
-    (12 + Math.random() * 21) + "px";
-
-  h.style.animationDuration =
-    (8 + Math.random() * 8) + "s";
-
-  h.style.animationDelay =
-    (Math.random() * 1.5) + "s";
-
-  container.appendChild(h);
-
-  setTimeout(() => h.remove(), 18000);
-
+  heart.addEventListener("animationend", () => heart.remove(), {
+    once: true
+  });
 }
 
-// HEART GENERATION
-
-setInterval(addHeart, 650);
-
-for (let i = 0; i < 8; i++) {
-  setTimeout(addHeart, i * 250);
-}
-
+setInterval(createHeart, 1100);
 </script>
 
 </body>
